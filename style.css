@@ -2564,3 +2564,36 @@ label:focus-visible {
 .toggle-reviews[hidden] {
     display: none;
 }
+
+.review-average {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 13px 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: rgba(120, 170, 230, 0.06);
+    border: 1px solid rgba(120, 170, 230, 0.15);
+    border-radius: 18px;
+    box-shadow: none;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.review-average strong {
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+#averageStars {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+#reviewCount {
+    font-size: 11px;
+       }
