@@ -5,7 +5,6 @@ import {
     collection,
     query,
     orderBy,
-    limit,
     onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -25,17 +24,34 @@ const reviewsList = document.getElementById("reviewsList");
 const averageRating = document.getElementById("averageRating");
 const averageStars = document.getElementById("averageStars");
 const reviewCount = document.getElementById("reviewCount");
+const toggleReviews = document.getElementById("toggleReviews");
+
+let showAllReviews = false;
+let allReviews = [];
 
 const reviewsQuery = query(
     collection(db, "reviews"),
-    orderBy("createdAt", "desc"),
-    limit(6)
+    orderBy("createdAt", "desc")
 );
 
 onSnapshot(reviewsQuery, (snapshot) => {
+    allReviews = [];
+
+    snapshot.forEach((doc) => {
+        allReviews.push(doc.data());
+    });
+
+    renderReviews();
+
+}, (error) => {
+    console.error("Gagal memuat ulasan:", error);
+    reviewsList.textContent = "Ulasan belum dapat dimuat.";
+});
+
+function renderReviews() {
     reviewsList.innerHTML = "";
 
-    if (snapshot.empty) {
+    if (allReviews.length === 0) {
         reviewsList.innerHTML = `
             <p class="reviews-empty">Belum ada ulasan pelanggan.</p>
         `;
@@ -43,15 +59,30 @@ onSnapshot(reviewsQuery, (snapshot) => {
         averageRating.textContent = "0.0";
         averageStars.textContent = "☆☆☆☆☆";
         reviewCount.textContent = "0 ulasan";
+        toggleReviews.hidden = true;
         return;
     }
 
-    let totalRating = 0;
+    const totalRating = allReviews.reduce(
+        (total, review) => total + review.rating,
+        0
+    );
 
-    snapshot.forEach((doc) => {
-        const review = doc.data();
-        totalRating += review.rating;
+    const average = totalRating / allReviews.length;
 
+    averageRating.textContent = average.toFixed(1);
+
+    averageStars.textContent =
+        "★".repeat(Math.round(average)) +
+        "☆".repeat(5 - Math.round(average));
+
+    reviewCount.textContent = `${allReviews.length} ulasan`;
+
+    const visibleReviews = showAllReviews
+        ? allReviews
+        : allReviews.slice(0, 3);
+
+    visibleReviews.forEach((review) => {
         const card = document.createElement("div");
         card.className = "review-item";
 
@@ -63,7 +94,9 @@ onSnapshot(reviewsQuery, (snapshot) => {
 
         const stars = document.createElement("span");
         stars.className = "review-item-stars";
-        stars.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+        stars.textContent =
+            "★".repeat(review.rating) +
+            "☆".repeat(5 - review.rating);
 
         header.append(name, stars);
 
@@ -79,15 +112,14 @@ onSnapshot(reviewsQuery, (snapshot) => {
         reviewsList.appendChild(card);
     });
 
-    const average = totalRating / snapshot.size;
+    toggleReviews.hidden = allReviews.length <= 3;
 
-    averageRating.textContent = average.toFixed(1);
-    averageStars.textContent =
-        "★".repeat(Math.round(average)) +
-        "☆".repeat(5 - Math.round(average));
+    toggleReviews.textContent = showAllReviews
+        ? "Tampilkan Lebih Sedikit ↑"
+        : "Lihat Semua Ulasan ↓";
+}
 
-    reviewCount.textContent = `${snapshot.size} ulasan terbaru`;
-}, (error) => {
-    console.error("Gagal memuat ulasan:", error);
-    reviewsList.textContent = "Ulasan belum dapat dimuat.";
+toggleReviews.addEventListener("click", () => {
+    showAllReviews = !showAllReviews;
+    renderReviews();
 });
