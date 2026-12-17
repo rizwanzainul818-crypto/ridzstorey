@@ -2536,3 +2536,31 @@ label:focus-visible {
         transition: none;
     }
        }
+
+/* REVIEW LOAD MORE BUTTON */
+.toggle-reviews {
+    display: block;
+    margin: 28px auto 0;
+    padding: 12px 24px;
+    border: 1px solid #dbeafe;
+    border-radius: 30px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.toggle-reviews:hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
+}
+
+.toggle-reviews:active {
+    transform: scale(.96);
+}
+
+.toggle-reviews[hidden] {
+    display: none;
+}
