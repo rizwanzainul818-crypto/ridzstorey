@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wink VIP — Ridz Storey</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="navbar-marquee">
+            <span>Welcome To Ridz Storey</span>
+        </div>
+    </nav>
+  <button class="profile-button" id="profileButton" type="button"
+    onclick="window.location.href='profile.html'">
+    <img id="profilePhoto" src="" alt="Foto profil" hidden>
+    <span id="profileInitial">R</span>
+</button>
+
+<input type="file" id="profileInput" accept="image/*" hidden>
+</header>
+
+<main>
+
+    <section class="product-detail">
+
+        <div class="detail-icon wk-icon">
+            <img src="wink-icon.jpg" alt="Wink">
+        </div>
+
+        <span class="product-category">PHOTO & VIDEO</span>
+
+        <h1 class="capcut-title">Wink VIP</h1>
+
+        <p class="detail-description">
+            Tingkatkan kualitas foto dan video dengan
+            fitur premium Wink untuk hasil yang lebih menarik.
+        </p>
+
+        <div class="package-section">
+
+            <p class="package-title">Pilih Paket</p>
+
+            <div class="package-grid">
+
+                <!-- PAKET IOS -->
+<div
+    class="package-card package-selectable"
+    data-package="iOS"
+    data-duration="1 Minggu"
+    data-price="7500"
+>
+    <div>
+        <span class="package-label">PAKET</span>
+        <h3>1 Minggu</h3>
+        <p>Paket Wink VIP untuk perangkat iOS.</p>
+    </div>
+
+    <strong class="package-price">Rp7.500</strong>
+</div>
+
+
+<!-- PAKET ANDROID -->
+<div
+    class="package-card package-selectable"
+    data-package="Android"
+    data-duration="1 Minggu"
+    data-price="5000"
+>
+    <div>
+        <span class="package-label">PAKET</span>
+        <h3>1 Minggu</h3>
+        <p>Paket Wink VIP untuk perangkat Android.</p>
+    </div>
+
+    <strong class="package-price">Rp5.000</strong>
+</div>
+
+
+<!-- PAKET SEMUA PERANGKAT -->
+<div
+    class="package-card package-selectable"
+    data-package="Semua Perangkat"
+    data-duration="14 Hari"
+    data-price="10000"
+>
+    <div>
+        <span class="package-label">PAKET</span>
+        <h3>14 Hari</h3>
+        <p>Paket Wink VIP untuk Android dan iOS.</p>
+    </div>
+
+    <strong class="package-price">Rp10.000</strong>
+</div>
+
+
+<!-- PAKET WINK VIP -->
+<div
+    class="package-card package-selectable"
+    data-package="Semua Perangkat"
+    data-duration="1 Tahun"
+    data-price="55000"
+>
+    <div>
+        <span class="package-label">PAKET</span>
+        <h3>1 Tahun</h3>
+        <p>Wink VIP untuk semua perangkat.</p>
+    </div>
+
+    <strong class="package-price">Rp55.000</strong>
+</div>
+            </div>
+
+        </div>
+
+        <button class="order-button" id="orderButton">
+            Pesan Sekarang
+        </button>
+
+        <div class="checkout-box" id="checkoutBox">
+
+            <p class="checkout-title">Pembayaran</p>
+
+            <div class="payment-summary">
+
+                <div class="checkout-row">
+                    <span>Produk</span>
+                    <strong>Wink VIP</strong>
+                </div>
+
+                <div class="checkout-row">
+                    <span>Perangkat</span>
+                    <strong id="checkoutPackage">-</strong>
+                </div>
+
+                <div class="checkout-row">
+                    <span>Durasi</span>
+                    <strong id="checkoutDuration">-</strong>
+                </div>
+
+                <div class="checkout-row">
+                    <span>Total</span>
+                    <strong id="checkoutPrice">-</strong>
+                </div>
+
+            </div>
+
+            <div class="qris-payment">
+
+                <p class="qris-title">
+                    Scan QRIS untuk membayar
+                </p>
+
+                <img
+                    src="qris.jpeg"
+                    alt="QRIS Ridz Storey"
+                    class="qris-image"
+                >
+
+                <p class="qris-note">
+                    Silakan lakukan pembayaran sesuai nominal
+                    yang tertera pada ringkasan pesanan.
+                </p>
+
+            </div>
+
+            <div class="proof-section">
+
+                <p class="proof-title">
+                    📸 Jangan lupa screenshot bukti transfer
+                </p>
+
+                <p class="proof-description">
+                    Setelah pembayaran berhasil, pilih screenshot
+                    bukti pembayaran untuk dikirim melalui WhatsApp.
+                </p>
+
+                <label class="proof-upload">
+
+                    <input
+                        type="file"
+                        id="proofFile"
+                        accept="image/*"
+                    >
+
+                    <span>Pilih Screenshot Bukti Transfer</span>
+
+                </label>
+
+                <p
+                    class="proof-file"
+                    id="proofFileName"
+                ></p>
+
+                <div
+                    class="proof-preview"
+                    id="proofPreview"
+                >
+                    <img
+                        id="proofPreviewImage"
+                        alt="Preview bukti transfer"
+                    >
+                </div>
+
+            </div>
+
+            <button
+    type="button"
+    class="checkout-button"
+    id="checkoutButton"
+>
+                Lanjut
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Ridz Storey</p>
+</footer>
+
+<!-- Tombol WhatsApp Ridz Storey -->
+<a
+    href="https://whatsapp.com/channel/0029VbD3aR835fLvm2IpaM2f"
+    class="floating-whatsapp"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Kunjungi Saluran WhatsApp Ridz Storey"
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="30"
+        height="30"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+        19.79 19.79 0 0 1-8.63-3.07
+        19.5 19.5 0 0 1-6-6
+        19.79 19.79 0 0 1-3.07-8.67
+        A2 2 0 0 1 4.11 2h3
+        a2 2 0 0 1 2 1.72
+        c.12.96.36 1.9.7 2.8
+        a2 2 0 0 1-.45 2.11L8.09 9.91
+        a16 16 0 0 0 6 6l1.27-1.27
+        a2 2 0 0 1 2.11-.45
+        c.9.34 1.84.58 2.8.7
+        A2 2 0 0 1 22 16.92z"/>
+    </svg>
+</a>
+
+<script type="module" src="orders.js"></script>
+<script src="wink.js"></script>
+  <script src="profile-photo.js"></script>
+<script src="theme.js"></script>
+  
+</body>
+</html>

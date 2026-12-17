@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - Ridz Storey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="profile-page">
+
+    <header>
+        <nav>
+            <div class="navbar-marquee">
+                <span>Welcome To Ridz Storey</span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-dashboard">
+        <h2>Profil Saya</h2>
+
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <img id="dashboardPhoto" src="" alt="Foto profil" hidden>
+                <span id="dashboardInitial">R</span>
+            </div>
+
+            <label for="dashboardPhotoInput">Ganti Foto</label>
+            <input type="file" id="dashboardPhotoInput" accept="image/*" hidden>
+
+            <input
+                type="text"
+                id="dashboardName"
+                placeholder="Masukkan nama pengguna"
+            >
+
+            <button id="saveProfile">Simpan Profil</button>
+        </div>
+
+<!-- PENGATURAN TEMA -->
+<section class="theme-settings">
+    <h3>Pengaturan Tampilan</h3>
+    <p>Sesuaikan tampilan Ridz Storey.</p>
+
+    <button id="openThemeSettings" type="button">
+        🎨 Ubah Tema
+    </button>
+
+    <div id="themePopup" class="theme-popup" hidden>
+        <h4>Pilih Tema</h4>
+
+        <button class="theme-option" data-theme="light">
+            ☀️ Light Theme
+        </button>
+
+        <button class="theme-option" data-theme="dark">
+            🌙 Dark Theme
+        </button>
+    </div>
+</section>
+
+<!-- PENGATURAN BANNER -->
+<section class="banner-settings">
+
+    <div class="settings-heading">
+        <span class="settings-label">PERSONALISASI</span>
+        <h2>Pengaturan Banner</h2>
+        <p>Atur tampilan halaman utama Ridz Storey.</p>
+    </div>
+
+    <div class="banner-preview-card">
+        <div class="banner-preview" id="bannerPreview">
+            <img id="bannerPreviewImage" alt="Preview banner" hidden>
+            <video id="bannerPreviewVideo" muted loop playsinline hidden></video>
+
+            <div id="bannerPreviewEmpty">
+                <span>✦</span>
+                <p>Preview Banner</p>
+            </div>
+        </div>
+
+        <div class="banner-preview-info">
+            <div>
+                <strong>Banner Saat Ini</strong>
+                <p id="bannerStatus">Memuat banner...</p>
+            </div>
+            <span class="banner-active-dot"></span>
+        </div>
+    </div>
+
+    <div class="banner-upload-grid">
+
+        <label class="banner-upload-card" for="profileBannerImage">
+            <span class="banner-upload-icon">▧</span>
+            <strong>Ganti Gambar</strong>
+            <small>JPG, PNG, WEBP</small>
+            <span class="banner-upload-action">Pilih Gambar ↗</span>
+        </label>
+
+        <label class="banner-upload-card" for="profileBannerVideo">
+            <span class="banner-upload-icon">▷</span>
+            <strong>Ganti Video</strong>
+            <small>MP4, WEBM, MOV</small>
+            <span class="banner-upload-action">Pilih Video ↗</span>
+        </label>
+
+    </div>
+
+    <input type="file" id="profileBannerImage" accept="image/*" hidden>
+    <input type="file" id="profileBannerVideo" accept="video/*,.mp4,.webm,.mov" hidden>
+
+    <p class="banner-settings-note">
+        ✦ Banner yang dipilih akan langsung tersimpan dan ditampilkan di halaman utama.
+    </p>
+
+</section>
+      
+      <!-- RIWAYAT PESANAN -->
+<section class="order-history">
+    <div class="order-heading">
+        <div>
+            <span class="section-label">TRANSAKSI</span>
+            <h2>Riwayat Pesanan<span>.</span></h2>
+        </div>
+    </div>
+
+    <div id="orderList" class="order-list">
+        <div class="empty-orders">
+            <span class="empty-icon">▤</span>
+            <h3>Belum Ada Pesanan</h3>
+            <p>Pesanan kamu akan muncul di sini.</p>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <script type="module" src="profile.js"></script>
+</body>
+</html>
